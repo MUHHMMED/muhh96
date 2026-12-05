@@ -44,7 +44,7 @@ nav ul a{opacity:.9;transition:opacity .3s,color .3s}nav ul a:hover{opacity:1;co
 .srf{position:relative;height:min(62svh,calc((100vw - 40px)*16/9));aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px var(--ln)}
 @media(min-width:861px){.sr{padding:76px 20px 70px;justify-content:flex-start}.eb2{display:none}.srf{height:max(480px,calc(100svh - 146px));border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px var(--ln)}.sr .row{position:absolute;left:0;right:0;bottom:14px}.srd{position:absolute;right:clamp(20px,4vw,60px);bottom:18px}}
 @media(max-width:860px){.sr{padding:70px 10px 14px;gap:10px;justify-content:center}.srf{height:min(calc(100svh - 168px),calc((100vw - 20px)*16/9));border-radius:20px}.eb2{display:none}.srd{margin-top:-2px}}
-.srf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.srf iframe,.srf video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;background:#000}
 .sr .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
 .sr .nm{font:600 clamp(16px,1.8vw,20px) var(--hd);letter-spacing:-.01em}
 .srd{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:0;color:var(--lime);font:500 12px var(--bd);letter-spacing:.2em;text-transform:uppercase}
@@ -197,7 +197,7 @@ dialog::backdrop{background:rgba(5,9,16,.9)}
 
 <section class="sr" id="showreel" aria-label="Showreel">
  <div class="eb2">Showreel · 2026</div>
- <div class="srf" id="srf"><iframe id="sri" src="https://player.vimeo.com/video/1249684108?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&playsinline=1&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Mohamed Tawfik showreel"></iframe></div>
+ <div class="srf" id="srf"><video id="sri" src="videos/showreel.mp4" autoplay muted loop playsinline preload="auto" aria-label="Mohamed Tawfik showreel"></video></div>
  <div class="row"><span class="nm">Mohamed Tawfik</span><button class="btn sm" id="srs" type="button">Play with sound</button></div>
  <a class="srd" href="#top" aria-label="Scroll down"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7 7 7-7"/></svg></a>
 </section>
@@ -325,7 +325,7 @@ const req=()=>{if(!tk){tk=1;requestAnimationFrame(draw)}};
 hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();mx=((e.clientX-b.left)/b.width-.5)*2;my=((e.clientY-b.top)/b.height-.5)*2;req()});
 hero.addEventListener('pointerleave',()=>{mx=0;my=0;req()});
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);draw()})();
-document.getElementById("srs").addEventListener("click",function(){var f=document.getElementById("sri");f.src="https://player.vimeo.com/video/1249684108?autoplay=1&muted=0&loop=1&title=0&byline=0&portrait=0&playsinline=1&dnt=1";this.style.display="none"});
+document.getElementById("srs").addEventListener("click",function(){var v=document.getElementById("sri");v.muted=false;v.currentTime=0;v.play();this.style.display="none"});
 
 /* latest ads: play in view, sound toggle */
 document.querySelectorAll("#latest .nv").forEach(b=>{const v=b.querySelector("video"),t=b.querySelector(".snd");
