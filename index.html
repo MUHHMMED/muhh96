@@ -203,9 +203,12 @@ dialog::backdrop{background:rgba(5,9,16,.9)}
 
 /* theme toggle + light mode (color invert) */
 .tr{transition:filter .55s var(--e)}
-html[data-theme=light]{--bg:#eef1f6;color-scheme:light}
+html[data-theme=light]{color-scheme:light;background:#eef1f6}
+html[data-theme=light] body{background:#eef1f6}
+html[data-theme=light] .new{background:var(--bg)}
+html[data-theme=light] .tr .cat,html[data-theme=light] .tr .services{filter:invert(1) hue-rotate(180deg);transition:filter .55s var(--e)}
 html[data-theme=light] .tr{filter:invert(1) hue-rotate(180deg)}
-html[data-theme=light] .tr video,html[data-theme=light] .tr img,html[data-theme=light] .tr canvas,html[data-theme=light] .tr iframe,html[data-theme=light] .tr .bg{filter:invert(1) hue-rotate(180deg);transition:filter .55s var(--e)}
+html[data-theme=light] .tr video,html[data-theme=light] .tr img,html[data-theme=light] .tr canvas,html[data-theme=light] .tr iframe{filter:invert(1) hue-rotate(180deg);transition:filter .55s var(--e)}
 html[data-theme=light] nav{color:#0f1b2d}
 html[data-theme=light] nav.s{background:rgba(245,246,248,.88)}
 html[data-theme=light] .brand img{filter:grayscale(1) brightness(.35)}
