@@ -200,7 +200,28 @@ dialog::backdrop{background:rgba(5,9,16,.9)}
 .nc p{margin:0;color:var(--mut);font-size:15px}
 .nc small{color:var(--mut);opacity:.75;font-size:13px}
 @media(max-width:760px){.ng{grid-template-columns:minmax(0,420px)}}
+
+/* theme toggle + light mode (color invert) */
+.tr{transition:filter .55s var(--e)}
+html[data-theme=light]{--bg:#eef1f6;color-scheme:light}
+html[data-theme=light] .tr{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] .tr video,html[data-theme=light] .tr img,html[data-theme=light] .tr canvas,html[data-theme=light] .tr iframe,html[data-theme=light] .tr .bg{filter:invert(1) hue-rotate(180deg);transition:filter .55s var(--e)}
+html[data-theme=light] nav{color:#0f1b2d}
+html[data-theme=light] nav.s{background:rgba(245,246,248,.88)}
+html[data-theme=light] .brand img{filter:grayscale(1) brightness(.35)}
+.cta{display:flex;align-items:center;gap:12px}
+.tg{position:relative;flex:none;width:64px;height:36px;border-radius:999px;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,#16253b,#0a1220);box-shadow:inset 0 0 0 1px rgba(245,246,248,.16),0 6px 18px rgba(0,0,0,.35);transition:background .4s,box-shadow .4s}
+.tg:hover{box-shadow:inset 0 0 0 1px rgba(215,245,74,.4),0 6px 18px rgba(0,0,0,.35),0 0 18px rgba(215,245,74,.25)}
+.tt{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,rgba(245,246,248,.28),rgba(245,246,248,.08));box-shadow:0 0 14px rgba(215,245,74,.55),inset 0 0 0 1px rgba(215,245,74,.5);display:grid;place-items:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.ti{grid-area:1/1;display:grid;place-items:center;transition:opacity .3s,transform .5s var(--e)}
+.ti.sn{opacity:0;transform:scale(.4) rotate(-90deg)}
+html[data-theme=light] .tg{background:linear-gradient(180deg,#c9d4e4,#eef1f6);box-shadow:inset 0 0 0 1px rgba(15,27,45,.18),0 6px 18px rgba(15,27,45,.18)}
+html[data-theme=light] .tt{transform:translateX(28px);box-shadow:0 0 14px rgba(15,27,45,.3),inset 0 0 0 1px rgba(15,27,45,.35)}
+html[data-theme=light] .ti.sn{opacity:1;transform:none}
+html[data-theme=light] .ti.mn{opacity:0;transform:scale(.4) rotate(90deg)}
+@media(max-width:760px){.tg{width:56px;height:32px}.tt{width:24px;height:24px}html[data-theme=light] .tt{transform:translateX(24px)}}
 </style>
+<script>try{if(localStorage.getItem('mt-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -208,8 +229,10 @@ dialog::backdrop{background:rgba(5,9,16,.9)}
 <nav id="nav"><div class="wrap">
  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li></ul>
  <a class="brand" href="#top" aria-label="Mohamed Tawfik Anter, home"><img src="images/brand-logo.webp" alt="Mohamed Tawfik Anter logo" loading="lazy">Mohamed Tawfik</a>
- <a class="btn sm cta" href="#contact">Let’s talk</a>
+ <div class="cta"><button class="tg" id="tg" type="button" role="switch" aria-checked="false" aria-label="Switch to light theme"><span class="tt" aria-hidden="true"><span class="ti mn"><svg viewBox="0 0 24 24" width="15" height="15" fill="rgba(215,245,74,.18)" stroke="#d7f54a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></svg></span><span class="ti sn"><svg viewBox="0 0 24 24" width="15" height="15" fill="rgba(15,27,45,.12)" stroke="#0f1b2d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg></span></span></button><a class="btn sm" href="#contact">Let’s talk</a></div>
 </div></nav>
+
+<div class="tr">
 
 <section class="sr" id="showreel" aria-label="Showreel">
  <div class="eb2">Showreel · 2026</div>
@@ -277,6 +300,8 @@ dialog::backdrop{background:rgba(5,9,16,.9)}
 <div class="sa" aria-hidden="true"><img class="soc3d" src="images/contact-social-icons.webp" alt="3D icons of Facebook, X, Instagram, YouTube and TikTok" loading="lazy"><div class="who"><img src="images/contact-cartoon.webp" alt="3D cartoon illustration of Mohamed looking up" loading="lazy"></div></div></section>
 
 <footer><div class="wrap"><span>© <span id="yr"></span> Mohamed Tawfik Anter</span><a href="tel:+971542414013">+971 54 241 4013</a></div></footer>
+
+</div>
 
 <dialog id="dlg" aria-labelledby="dt">
  <div class="dh"><h3 id="dt"></h3><button class="x" id="cl" aria-label="Close video">✕</button></div>
@@ -386,6 +411,12 @@ size();addEventListener('resize',size);document.addEventListener('visibilitychan
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;on=v;if(v)go();hero.classList.toggle('off',!v);const bv=document.getElementById('tlv');if(bv&&!RM){if(v)bv.play().catch(()=>{});else bv.pause()}},{threshold:0}).observe(hero);
 go();
 })();
+
+/* theme toggle */
+const TG=document.getElementById('tg');
+function syncTG(){const l=document.documentElement.dataset.theme==='light';TG.setAttribute('aria-checked',String(l));TG.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme')}
+TG.onclick=()=>{const l=document.documentElement.dataset.theme!=='light';if(l)document.documentElement.dataset.theme='light';else document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('mt-theme',l?'light':'dark')}catch(e){}syncTG()};
+syncTG();
 </script>
 </body>
 </html>
