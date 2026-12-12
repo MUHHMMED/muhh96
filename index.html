@@ -191,7 +191,7 @@ dialog::backdrop{background:rgba(14,13,9,.9)}
 /* latest concept ads */
 .new{padding:clamp(70px,10vw,130px) 0 clamp(40px,6vw,80px);background:radial-gradient(ellipse at 50% 0%,#2C331F 0%,var(--bg) 70%)}
 .new .k{font:500 14px var(--bd);color:var(--lime);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.ng{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2.5vw,40px);justify-content:center;margin-top:clamp(28px,5vw,56px)}
+.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px);justify-content:center;margin-top:clamp(28px,5vw,56px)}
 @media(max-width:1100px){.ng{grid-template-columns:repeat(2,minmax(0,340px))}}
 .nc{display:flex;flex-direction:column;gap:14px}
 .nv{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 0 1px var(--ln);transform:translateZ(0);contain:paint}
@@ -257,6 +257,8 @@ html[data-theme=light] .ti.mn{opacity:0;transform:scale(.4) rotate(90deg)}
 <section class="new" id="latest" aria-label="Latest concept ads"><div class="wrap">
  <div class="rv"><div class="k">Latest work · 2026</div><h2 class="big">Concept ads, <i>made to be felt.</i></h2></div>
  <div class="ng">
+  <article class="nc rv"><div class="nv"><video muted loop playsinline preload="metadata" poster="covers/pistachio-muhh96.jpg" src="videos/pistachio-muhh96.mp4" aria-label="MUHH.96 pistachio chocolate brand ad"></video><button class="snd" type="button">Sound on</button></div>
+   <h3>MUHH.96 Pistachio Chocolate</h3><p>Own-brand ad for his chocolate label · AI visuals, edit and grade</p><small>MUHH.96 — Mohamed’s own brand.</small></article>
   <article class="nc rv"><div class="nv"><video muted loop playsinline preload="metadata" poster="covers/jewelry.jpg" src="videos/jewelry.mp4" aria-label="Diamond necklace jewelry concept ad"></video><button class="snd" type="button">Sound on</button></div>
    <h3>Timeless Elegance</h3><p>Jewelry concept ad · edit, grade and original score</p><small>Concept ad, not affiliated with any brand.</small></article>
   <article class="nc rv"><div class="nv"><video muted loop playsinline preload="metadata" poster="covers/car-reel.jpg" src="videos/car-reel.mp4" aria-label="Desert sunset automotive concept ad"></video><button class="snd" type="button">Sound on</button></div>
@@ -325,10 +327,10 @@ const HZ=new Set(["1235006472","1235007762","1235015477","1235015220","123501490
 const pad=n=>String(n+1).padStart(2,"0");
 const D={Automotive:[["porsche-911","Porsche 911 Concept Ad"],["tesla-ppf-graded","Tesla PPF Matte Grey"],["mustang-night","Mustang Night Drive"],["tesla-ppf","Tesla Color PPF"],["1245029345","Automotive Project 01"],["1245031790","Ford Raptor"],["1245035729","Automotive Project 03"]].map(a=>({id:a[0],t:a[1]})),
 Medical:["1235006472","1235001462","1235000967","1235007762","1235015477","1235015220","1235014906","1235009801","1235024166","1235020854","1235020795","1235016956","1235016437"].map((id,i)=>({id,t:"Medical Project "+pad(i)})),
-"AI Video":["1245034009","1245032860","1245033554","1245034427","1245034750","1245035328","1245036661","1245036973","1248896714","1249046287","1249646393","1249644780","1249645372"].map((id,i)=>({id,t:({"1245034009":"Showreel","1245034750":"International Women\u2019s Day","1245036661":"Burger","1245036973":"Pizza","1248896714":"Cheetah Mascot","1249646393":"Personal Intro","1249644780":"Shani","1249645372":"Corvette"})[id]||"AI Project "+pad(i)}))};
+"AI Video":["pistachio-muhh96","1245034009","1245032860","1245033554","1245034427","1245034750","1245035328","1245036661","1245036973","1248896714","1249046287","1249646393","1249644780","1249645372"].map((id,i)=>({id,t:({"pistachio-muhh96":"MUHH.96 Pistachio Chocolate","1245034009":"Showreel","1245034750":"International Women\u2019s Day","1245036661":"Burger","1245036973":"Pizza","1248896714":"Cheetah Mascot","1249646393":"Personal Intro","1249644780":"Shani","1249645372":"Corvette"})[id]||"AI Project "+pad(i)}))};
 const cats=["AI Video","Medical","Automotive"],tabs=document.querySelector(".tabs"),car=document.getElementById("car"),bar=document.getElementById("bar");
 const dlg=document.getElementById("dlg"),fr=document.getElementById("fr");
-const nativeVideos=new Set(["porsche-911","tesla-ppf","mustang-night","tesla-ppf-graded"]);
+const nativeVideos=new Set(["pistachio-muhh96","porsche-911","tesla-ppf","mustang-night","tesla-ppf-graded"]);
 function play(p){const local=nativeVideos.has(p.id),link=document.getElementById("vl");dlg.classList.toggle("porsche-player",p.id==="porsche-911");document.getElementById("dt").textContent=p.t;document.getElementById("vf").textContent=p.id==="porsche-911"?"Concept ad, not affiliated with any brand.":(local?"Video not loading? Open the video directly.":"Video not loading? Open it directly on Vimeo.");link.textContent=local?"Open video":"Watch on Vimeo";if(local){link.href="videos/"+p.id+".mp4";fr.className="fr v";fr.innerHTML='<video src="videos/'+p.id+'.mp4" poster="covers/'+p.id+'.jpg" aria-label="'+p.t+'" controls autoplay playsinline style="width:100%;height:100%;background:#000"></video>';dlg.showModal();return}document.getElementById("vl").href="https://vimeo.com/"+p.id+(H[p.id]?"/"+H[p.id]:"");fr.className="fr"+(V.has(p.id)?" v":"");fr.innerHTML='<iframe src="https://player.vimeo.com/video/'+p.id+'?h='+(H[p.id]||"")+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+p.t+'"></iframe>';dlg.showModal()}
 function prog(){const m=car.scrollWidth-car.clientWidth;bar.parentNode.style.setProperty("--p",(m>0?Math.max(12,100*(car.scrollLeft+car.clientWidth*.12)/(m+car.clientWidth*.12)):100)+"%")}
 const cardRM=matchMedia("(prefers-reduced-motion: reduce)");
